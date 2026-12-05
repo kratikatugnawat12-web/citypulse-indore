@@ -1,3 +1,10 @@
+---
+title: CityPulse Indore API
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # CityPulse — Indore
 
 Urban infrastructure intelligence, citizen incident reporting, prioritisation, and spatial risk forecasting platform for **Indore, Madhya Pradesh, India** (`22.60N–22.85N, 75.70E–76.00E`). Positioned as the prediction and prioritisation layer alongside Indore Municipal Corporation (IMC) workflows.
