@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import socket
 import time
 from typing import Literal
 
@@ -13,7 +12,7 @@ from sqlalchemy import text
 from app.core import ratelimit
 from app.core.config import get_settings
 from app.core.db import engine, utcnow
-from app.services import storage
+from app.services import mailer, storage
 
 router = APIRouter(prefix="/api/system", tags=["system"])
 
@@ -55,9 +54,7 @@ def _storage() -> None:
 
 
 def _smtp() -> None:
-    s = get_settings()
-    with socket.create_connection((s.smtp_host, s.smtp_port), timeout=2):
-        pass
+    mailer.check_health()
 
 
 _CACHE_TTL_SECONDS = 15.0

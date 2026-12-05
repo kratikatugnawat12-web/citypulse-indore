@@ -1,15 +1,22 @@
-"""Transactional email. In development, SMTP points at MailHog (http://localhost:8025)."""
+"""Transactional email via Brevo HTTPS API (when BREVO_API_KEY is set) or SMTP."""
 
 from __future__ import annotations
 
 import logging
 import smtplib
+import socket
 from dataclasses import dataclass
 from email.message import EmailMessage
+from email.utils import parseaddr
+
+import httpx
 
 from app.core.config import get_settings
 
 log = logging.getLogger(__name__)
+
+BREVO_SEND_URL = "https://api.brevo.com/v3/smtp/email"
+BREVO_ACCOUNT_URL = "https://api.brevo.com/v3/account"
 
 
 @dataclass
@@ -66,10 +73,70 @@ _COPY = {
 }
 
 
+def _parse_sender(mail_from: str) -> dict[str, str]:
+    name, addr = parseaddr(mail_from)
+    email = addr or mail_from.strip()
+    sender: dict[str, str] = {"email": email}
+    if name:
+        sender["name"] = name
+    return sender
+
+
+def _send_brevo_https(
+    api_key: str, mail_from: str, to: str, subject: str, text: str
+) -> None:
+    try:
+        resp = httpx.post(
+            BREVO_SEND_URL,
+            headers={
+                "api-key": api_key,
+                "accept": "application/json",
+                "content-type": "application/json",
+            },
+            json={
+                "sender": _parse_sender(mail_from),
+                "to": [{"email": to}],
+                "subject": subject,
+                "textContent": text,
+            },
+            timeout=10.0,
+        )
+        if resp.status_code >= 400:
+            log.error(
+                "Brevo HTTPS API error (%s) sending to %s: %s",
+                resp.status_code,
+                to,
+                resp.text[:300],
+            )
+    except httpx.HTTPError as exc:
+        log.error("failed to send email via Brevo HTTPS API to %s: %s", to, exc)
+
+
+def check_health() -> None:
+    """Verify mail transport reachability (Brevo HTTPS API when configured, else SMTP)."""
+    s = get_settings()
+    if s.brevo_api_key:
+        resp = httpx.get(
+            BREVO_ACCOUNT_URL,
+            headers={
+                "api-key": s.brevo_api_key,
+                "accept": "application/json",
+            },
+            timeout=5.0,
+        )
+        resp.raise_for_status()
+        return
+    with socket.create_connection((s.smtp_host, s.smtp_port), timeout=2):
+        pass
+
+
 def _send(to: str, subject: str, text: str) -> None:
     s = get_settings()
     if s.is_test:
         TEST_OUTBOX.append(OutgoingMail(to=to, subject=subject, text=text))
+        return
+    if s.brevo_api_key:
+        _send_brevo_https(s.brevo_api_key, s.mail_from, to, subject, text)
         return
     msg = EmailMessage()
     msg["From"] = s.mail_from

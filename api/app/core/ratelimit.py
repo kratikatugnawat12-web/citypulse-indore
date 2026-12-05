@@ -28,9 +28,9 @@ class RateResult:
 def hit(key: str, limit: int, window_seconds: int) -> RateResult:
     """Count one event under `key`. Fails open if Redis is unreachable; the database
     lockout counter still protects accounts in that case."""
-    r = get_redis()
     full_key = f"rl:{key}"
     try:
+        r = get_redis()
         pipe = r.pipeline()
         pipe.incr(full_key)
         pipe.ttl(full_key)
@@ -41,6 +41,6 @@ def hit(key: str, limit: int, window_seconds: int) -> RateResult:
         if int(count) > limit:
             return RateResult(False, max(int(ttl), 1))
         return RateResult(True, 0)
-    except redis.RedisError as exc:
+    except (redis.RedisError, ValueError) as exc:
         log.warning("rate limiter unavailable, failing open: %s", exc)
         return RateResult(True, 0)

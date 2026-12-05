@@ -48,6 +48,7 @@ class Settings(BaseSettings):
     smtp_user: str | None = Field(default=None, alias="SMTP_USER")
     smtp_password: str | None = Field(default=None, alias="SMTP_PASSWORD")
     smtp_starttls: bool = Field(default=False, alias="SMTP_STARTTLS")
+    brevo_api_key: str | None = Field(default=None, alias="BREVO_API_KEY")
     mail_from: str = Field(default="CityPulse <no-reply@citypulse.local>", alias="MAIL_FROM")
 
     # Object storage
@@ -111,7 +112,7 @@ class Settings(BaseSettings):
         return s
 
     @field_validator("google_client_id", "google_client_secret", "smtp_user", "smtp_password",
-                     "cookie_domain", mode="before")
+                     "brevo_api_key", "cookie_domain", mode="before")
     @classmethod
     def _blank_to_none(cls, v: object) -> object:
         return None if isinstance(v, str) and not v.strip() else v
