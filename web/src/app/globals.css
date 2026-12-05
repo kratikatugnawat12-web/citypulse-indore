@@ -4,16 +4,34 @@
 
 @layer base {
   :root {
-    color-scheme: dark;
+    color-scheme: light;
+    --cp-ivory: #f5f0e7;
+    --cp-ivory-raised: #faf7f1;
+    --cp-forest: #173d32;
+    --cp-charcoal: #202521;
+    --cp-sandstone: #d8c6aa;
+    --cp-terracotta: #b86f50;
+    --cp-gold: #a68a55;
+  }
+
+  html {
+    scroll-behavior: smooth;
   }
 
   html,
   body {
     height: 100%;
-    background-color: #0e100f;
-    color: #ecefe9;
-    font-feature-settings: "tnum" 1, "cv02" 1;
+    background-color: #f5f0e7;
+    color: #202521;
+    font-feature-settings: "cv02" 1, "ss01" 1;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: rgba(184, 111, 80, 0.22);
+    color: #173d32;
   }
 
   .tabular-nums {
@@ -21,61 +39,115 @@
   }
 
   *:focus-visible {
-    outline: 1.5px solid #e07a24;
+    outline: 1.5px solid #b86f50;
     outline-offset: 2px;
   }
 }
 
-/* Operational scrollbars */
+@layer utilities {
+  .font-editorial {
+    font-family: var(--font-serif), Georgia, serif;
+    letter-spacing: -0.015em;
+  }
+
+  .editorial-card {
+    background-color: #faf7f1;
+    border: 1px solid #dfd2bc;
+    box-shadow: 0 1px 2px rgba(32, 37, 33, 0.04), 0 10px 26px -12px rgba(23, 61, 50, 0.09);
+  }
+
+  .editorial-hairline {
+    border-color: #dfd2bc;
+  }
+
+  .bg-paper-grid {
+    background-image:
+      linear-gradient(to right, rgba(166, 138, 85, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(166, 138, 85, 0.07) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .bg-forest-grid {
+    background-image:
+      linear-gradient(to right, rgba(216, 198, 170, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(216, 198, 170, 0.06) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+}
+
+/* Editorial scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0e100f;
+  background: #ede5d6;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2b332f;
+  background: #c2ac8a;
   border-radius: 2px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3d4843;
+  background: #a68a55;
 }
 
-/* MapLibre / Mapbox dark control overrides */
+/* MapLibre / Mapbox refined editorial control overrides */
 .maplibregl-ctrl-group,
 .mapboxgl-ctrl-group {
-  background: #141716 !important;
-  border: 1px solid #262c29 !important;
-  border-radius: 3px !important;
-  box-shadow: none !important;
+  background: rgba(250, 247, 241, 0.94) !important;
+  border: 1px solid #d8c6aa !important;
+  border-radius: 2px !important;
+  box-shadow: 0 6px 18px -6px rgba(16, 43, 35, 0.35) !important;
+  backdrop-filter: blur(4px);
 }
 
 .maplibregl-ctrl-group button,
 .mapboxgl-ctrl-group button {
-  border-color: #262c29 !important;
+  border-color: #dfd2bc !important;
+  transition: background-color 150ms ease;
+}
+
+.maplibregl-ctrl-group button:hover,
+.mapboxgl-ctrl-group button:hover {
+  background-color: #ede5d6 !important;
 }
 
 .maplibregl-ctrl-group button + button,
 .mapboxgl-ctrl-group button + button {
-  border-top: 1px solid #262c29 !important;
+  border-top: 1px solid #dfd2bc !important;
 }
 
 .maplibregl-ctrl-icon,
 .mapboxgl-ctrl-icon {
-  filter: invert(0.85);
+  filter: none;
+  opacity: 0.85;
 }
 
 .maplibregl-ctrl-attrib,
 .mapboxgl-ctrl-attrib {
-  background: rgba(14, 16, 15, 0.85) !important;
-  color: #727c76 !important;
+  background: rgba(23, 61, 50, 0.86) !important;
+  color: #d8c6aa !important;
   font-size: 10px !important;
-  border-top: 1px solid #262c29;
-  border-left: 1px solid #262c29;
+  font-family: var(--font-mono), ui-monospace, monospace !important;
+  border-top: 1px solid rgba(216, 198, 170, 0.28);
+  border-left: 1px solid rgba(216, 198, 170, 0.28);
 }
 
 .maplibregl-ctrl-attrib a,
 .mapboxgl-ctrl-attrib a {
-  color: #a7b0aa !important;
+  color: #f5f0e7 !important;
+}
+
+/* Respect user reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

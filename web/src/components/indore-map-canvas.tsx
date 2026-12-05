@@ -216,8 +216,8 @@ export function IndoreMapCanvas({
         source: "geopulse-hotspots",
         layout: { visibility: showHotspotsLayer ? "visible" : "none" },
         paint: {
-          "fill-color": "#e07a24",
-          "fill-opacity": 0.3,
+          "fill-color": "#B86F50",
+          "fill-opacity": 0.32,
         },
       });
       map.addLayer({
@@ -226,7 +226,7 @@ export function IndoreMapCanvas({
         source: "geopulse-hotspots",
         layout: { visibility: showHotspotsLayer ? "visible" : "none" },
         paint: {
-          "line-color": "#e07a24",
+          "line-color": "#D8C6AA",
           "line-width": 1.2,
           "line-opacity": 0.85,
         },
@@ -245,15 +245,15 @@ export function IndoreMapCanvas({
             ["linear"],
             ["coalesce", ["get", "probability"], 0],
             0.0,
-            "#2d5c41",
+            "#1E6B52",
             0.25,
-            "#8c7a2b",
+            "#A68A55",
             0.5,
-            "#e07a24",
+            "#B86F50",
             0.75,
-            "#c94a3f",
+            "#A63D33",
           ],
-          "fill-opacity": 0.42,
+          "fill-opacity": 0.44,
         },
       });
       map.addLayer({
@@ -262,8 +262,8 @@ export function IndoreMapCanvas({
         source: "riskcast-hexes",
         layout: { visibility: showRiskLayer ? "visible" : "none" },
         paint: {
-          "line-color": "#ecefe9",
-          "line-width": 0.6,
+          "line-color": "#F5F0E7",
+          "line-width": 0.65,
           "line-opacity": 0.35,
         },
       });
@@ -283,11 +283,11 @@ export function IndoreMapCanvas({
         source: "incidents",
         filter: ["has", "point_count"],
         paint: {
-          "circle-color": "#e07a24",
+          "circle-color": "#B86F50",
           "circle-radius": ["step", ["get", "point_count"], 15, 10, 20, 30, 26],
-          "circle-opacity": 0.88,
-          "circle-stroke-width": 1.5,
-          "circle-stroke-color": "#0e100f",
+          "circle-opacity": 0.92,
+          "circle-stroke-width": 1.8,
+          "circle-stroke-color": "#F5F0E7",
         },
       });
 
@@ -301,7 +301,7 @@ export function IndoreMapCanvas({
           "text-size": 11,
         },
         paint: {
-          "text-color": "#0e100f",
+          "text-color": "#FAF7F1",
         },
       });
 
@@ -311,24 +311,24 @@ export function IndoreMapCanvas({
         source: "incidents",
         filter: ["!", ["has", "point_count"]],
         paint: {
-          "circle-radius": 7,
+          "circle-radius": 7.5,
           "circle-color": [
             "match",
             ["get", "status"],
             "reported",
-            "#e07a24",
+            "#B86F50",
             "verified",
-            "#c9a236",
+            "#A68A55",
             "assigned",
-            "#8ea89c",
+            "#2D6E5C",
             "in_progress",
-            "#c94a3f",
+            "#A63D33",
             "resolved",
-            "#4d9a6a",
-            "#e07a24",
+            "#1E6B52",
+            "#B86F50",
           ],
-          "circle-stroke-width": 1.5,
-          "circle-stroke-color": "#0e100f",
+          "circle-stroke-width": 1.8,
+          "circle-stroke-color": "#F5F0E7",
         },
       });
 
@@ -338,10 +338,10 @@ export function IndoreMapCanvas({
         source: "incidents",
         filter: ["==", ["get", "id"], selectedRef.current ?? ""],
         paint: {
-          "circle-radius": 12,
+          "circle-radius": 13,
           "circle-color": "transparent",
           "circle-stroke-width": 2,
-          "circle-stroke-color": "#ecefe9",
+          "circle-stroke-color": "#F5F0E7",
         },
       });
 
@@ -452,10 +452,10 @@ export function IndoreMapCanvas({
               type: "line",
               source: "city-bbox",
               paint: {
-                "line-color": "#e07a24",
-                "line-width": 1.2,
+                "line-color": "#A68A55",
+                "line-width": 1.4,
                 "line-dasharray": [4, 3],
-                "line-opacity": 0.65,
+                "line-opacity": 0.78,
               },
             });
             attachOperationalLayers(map);
@@ -503,10 +503,10 @@ export function IndoreMapCanvas({
                   type: "line",
                   source: "cityBbox",
                   paint: {
-                    "line-color": "#e07a24",
-                    "line-width": 1.2,
+                    "line-color": "#A68A55",
+                    "line-width": 1.4,
                     "line-dasharray": [4, 3],
-                    "line-opacity": 0.7,
+                    "line-opacity": 0.78,
                   },
                 },
               ],
@@ -637,15 +637,15 @@ export function IndoreMapCanvas({
 
   return (
     <div
-      className={`relative h-full w-full overflow-hidden bg-surface-base ${className}`}
+      className={`relative h-full w-full overflow-hidden bg-forest-deep ${className}`}
       data-map-engine={engineLabel}
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-30"
+        className="pointer-events-none absolute inset-0 opacity-20"
         style={{
           backgroundImage:
-            "linear-gradient(to right, #262c29 1px, transparent 1px), linear-gradient(to bottom, #262c29 1px, transparent 1px)",
+            "linear-gradient(to right, #A68A55 1px, transparent 1px), linear-gradient(to bottom, #A68A55 1px, transparent 1px)",
           backgroundSize: "48px 48px",
         }}
       />

@@ -204,7 +204,7 @@ function LoginForm() {
           type="submit"
           disabled={isSubmitting}
           data-testid="login-submit"
-          className="h-9 w-full rounded-sm bg-signal text-xs font-semibold tracking-wide text-surface-base transition-colors hover:bg-signal-hover disabled:opacity-50"
+          className="h-10 w-full rounded-sm bg-forest text-xs font-semibold tracking-wide text-ivory transition-all duration-200 hover:bg-forest-hover disabled:opacity-50"
         >
           {isSubmitting ? t("submitting") : t("submitLogin")}
         </button>

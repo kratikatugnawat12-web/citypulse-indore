@@ -149,11 +149,11 @@ export const ALLOWED_NEXT_STATUSES: Record<IncidentStatus, readonly IncidentStat
 };
 
 export const STATUS_COLORS: Record<IncidentStatus, string> = {
-  reported: "#e07a24",
-  verified: "#c9a236",
-  assigned: "#8ea89c",
-  in_progress: "#c94a3f",
-  resolved: "#4d9a6a",
+  reported: "#B86F50",
+  verified: "#A68A55",
+  assigned: "#2D6E5C",
+  in_progress: "#A63D33",
+  resolved: "#1E6B52",
 };
 
 export interface IncidentFilterParams {

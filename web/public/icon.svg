@@ -1,6 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="6" fill="#0e100f"/>
-  <rect x="3" y="3" width="58" height="58" rx="4" stroke="#262c29" stroke-width="2"/>
-  <polygon points="32,12 49,22 49,42 32,52 15,42 15,22" stroke="#e07a24" stroke-width="2.5" fill="none"/>
-  <circle cx="32" cy="32" r="5" fill="#e07a24"/>
+  <rect width="64" height="64" rx="6" fill="#173D32"/>
+  <rect x="4" y="4" width="56" height="56" rx="4" stroke="#A68A55" stroke-opacity="0.55" stroke-width="1.2"/>
+  <!-- Architectural Rajwada / Chhatri silhouette -->
+  <path d="M32 13L32 17" stroke="#A68A55" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M23 26C23 20.5 27 17 32 17C37 17 41 20.5 41 26H23Z" stroke="#F5F0E7" stroke-width="1.8" fill="#173D32"/>
+  <path d="M16 26H48" stroke="#A68A55" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M18 26V48H46V26" stroke="#F5F0E7" stroke-width="1.8"/>
+  <path d="M27 48V37C27 33.8 29.2 31.5 32 31.5C34.8 31.5 37 33.8 37 37V48" stroke="#B86F50" stroke-width="1.8"/>
+  <path d="M13 48H51" stroke="#A68A55" stroke-width="1.8" stroke-linecap="round"/>
 </svg>

@@ -80,14 +80,14 @@ export function LocationPinMap({ lat, lon, onChange }: LocationPinMapProps) {
               type: "line",
               source: "indore-bbox",
               paint: {
-                "line-color": "#e07a24",
-                "line-width": 1.2,
+                "line-color": "#A68A55",
+                "line-width": 1.4,
                 "line-dasharray": [4, 3],
-                "line-opacity": 0.7,
+                "line-opacity": 0.8,
               },
             });
           });
-          const marker = new mapboxgl.Marker({ color: "#e07a24", draggable: true })
+          const marker = new mapboxgl.Marker({ color: "#B86F50", draggable: true })
             .setLngLat([lon, lat])
             .addTo(map);
           marker.on("dragend", () => {
@@ -127,10 +127,10 @@ export function LocationPinMap({ lat, lon, onChange }: LocationPinMapProps) {
                   type: "line",
                   source: "indoreBbox",
                   paint: {
-                    "line-color": "#e07a24",
-                    "line-width": 1.2,
+                    "line-color": "#A68A55",
+                    "line-width": 1.4,
                     "line-dasharray": [4, 3],
-                    "line-opacity": 0.7,
+                    "line-opacity": 0.8,
                   },
                 },
               ],
@@ -140,7 +140,7 @@ export function LocationPinMap({ lat, lon, onChange }: LocationPinMapProps) {
             maxBounds,
           });
           map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
-          const marker = new maplibregl.Marker({ color: "#e07a24", draggable: true })
+          const marker = new maplibregl.Marker({ color: "#B86F50", draggable: true })
             .setLngLat([lon, lat])
             .addTo(map);
           marker.on("dragend", () => {
@@ -177,13 +177,13 @@ export function LocationPinMap({ lat, lon, onChange }: LocationPinMapProps) {
   }, [lat, lon]);
 
   return (
-    <div className="relative h-64 w-full overflow-hidden rounded-sm border border-line-strong bg-surface-base">
+    <div className="relative h-64 w-full overflow-hidden rounded-sm border border-line-strong bg-forest-deep shadow-editorial">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-25"
+        className="pointer-events-none absolute inset-0 opacity-20"
         style={{
           backgroundImage:
-            "linear-gradient(to right, #262c29 1px, transparent 1px), linear-gradient(to bottom, #262c29 1px, transparent 1px)",
+            "linear-gradient(to right, #A68A55 1px, transparent 1px), linear-gradient(to bottom, #A68A55 1px, transparent 1px)",
           backgroundSize: "32px 32px",
         }}
       />

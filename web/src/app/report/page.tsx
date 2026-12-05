@@ -15,7 +15,9 @@ import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
 import { useState } from "react";
 import { CommandShell } from "@/components/command-shell";
+import { EditorialPageBanner } from "@/components/editorial-visuals";
 import { LocationPinMap } from "@/components/location-pin-map";
+import { SurfaceFade } from "@/components/motion-primitives";
 import {
   formatCityTime,
   getActiveCity,
@@ -250,14 +252,14 @@ export default function ReportPage() {
 
   return (
     <CommandShell showMapBase={false}>
-      <div className="mx-auto max-w-3xl pb-10">
+      <SurfaceFade className="mx-auto max-w-4xl space-y-5 pb-10">
         {confirmed ? (
           <section
             data-testid="report-confirmation"
-            className="rounded-sm border border-line-strong bg-surface-raised p-6"
+            className="editorial-card rounded-sm p-6 sm:p-7"
           >
-            <div className="flex items-center gap-2 text-sm font-semibold text-ink-primary">
-              <CheckCircle2 className="h-5 w-5 text-sev-ok" strokeWidth={1.5} />
+            <div className="flex items-center gap-2.5 font-serif text-xl font-medium text-forest">
+              <CheckCircle2 className="h-5 w-5 text-sev-ok" strokeWidth={1.6} />
               <span>{t("incidents.confirmationTitle")}</span>
             </div>
 
@@ -269,15 +271,15 @@ export default function ReportPage() {
               >
                 {confirmed.incident.short_code}
               </span>
-              <span className="rounded-sm border border-line-strong bg-surface-panel px-1.5 py-0.5 text-[11px] text-ink-primary">
+              <span className="rounded-sm border border-line-strong bg-surface-panel px-2 py-0.5 text-[11px] font-medium text-forest">
                 {confirmed.incident.category}
               </span>
               <span
                 data-testid="confirmed-moderation-status"
-                className={`rounded-sm border px-1.5 py-0.5 text-[10px] ${
+                className={`rounded-sm border px-2 py-0.5 text-[10px] ${
                   confirmed.incident.moderation_status === "approved"
-                    ? "border-sev-ok/50 bg-sev-ok/10 text-sev-ok"
-                    : "border-sev-high/50 bg-sev-high/10 text-signal"
+                    ? "border-sev-ok/40 bg-forest-muted text-sev-ok"
+                    : "border-signal/40 bg-signal-muted text-signal"
                 }`}
               >
                 {t(`incidents.moderationStates.${confirmed.incident.moderation_status}` as never)}
@@ -287,7 +289,7 @@ export default function ReportPage() {
               </span>
             </div>
 
-            <p className="mt-3 text-xs leading-relaxed text-ink-secondary">
+            <p className="mt-4 text-xs leading-relaxed text-ink-secondary">
               {confirmed.merged_into_existing
                 ? t("incidents.confirmationMerged", {
                     count: Math.max(confirmed.incident.reporter_count - 1, 1),
@@ -306,14 +308,14 @@ export default function ReportPage() {
             )}
 
             {confirmed.incident.photos.length > 0 && (
-              <div className="mt-4 flex gap-2">
+              <div className="mt-4 flex gap-2.5">
                 {confirmed.incident.photos.map((p) => (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     key={p.id}
                     src={p.url}
                     alt={confirmed.incident.short_code}
-                    className="h-24 w-28 rounded-sm border border-line-subtle object-cover"
+                    className="h-24 w-28 rounded-sm border border-line-strong object-cover"
                   />
                 ))}
               </div>
@@ -323,34 +325,35 @@ export default function ReportPage() {
               <Link
                 href={`/?incident=${confirmed.incident.id}`}
                 data-testid="view-on-map-link"
-                className="inline-flex h-8 items-center rounded-sm bg-signal px-3.5 text-xs font-semibold text-surface-base hover:bg-signal-hover"
+                className="inline-flex h-9 items-center rounded-sm bg-forest px-4 text-xs font-semibold text-ivory transition-colors hover:bg-forest-hover"
               >
                 {t("incidents.viewOnMap")}
               </Link>
               <Link
                 href="/my-reports"
                 data-testid="view-my-reports-link"
-                className="inline-flex h-8 items-center rounded-sm border border-line-strong bg-surface-panel px-3.5 text-xs font-medium text-ink-primary hover:bg-surface-hover"
+                className="inline-flex h-9 items-center rounded-sm border border-line-strong bg-surface-panel px-4 text-xs font-medium text-forest transition-colors hover:bg-surface-hover"
               >
                 {t("incidents.viewMyReports")}
               </Link>
               <button
                 type="button"
                 onClick={resetForm}
-                className="inline-flex h-8 items-center rounded-sm border border-line-subtle px-3 text-xs text-ink-secondary hover:text-ink-primary"
+                className="inline-flex h-9 items-center rounded-sm border border-line-subtle px-3.5 text-xs text-ink-secondary transition-colors hover:border-gold hover:text-forest"
               >
                 {t("incidents.fileAnother")}
               </button>
             </div>
           </section>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="border-b border-line-subtle pb-3">
-              <h1 className="text-base font-semibold text-ink-primary">
-                {t("workspace.reportPhaseTitle")}
-              </h1>
-              <p className="mt-1 text-xs text-ink-secondary">{t("workspace.reportPhaseBody")}</p>
-            </div>
+          <form onSubmit={handleSubmit} className="space-y-5">
+            <EditorialPageBanner
+              kicker={`${city.name} Field Intake`}
+              title={t("workspace.reportPhaseTitle")}
+              description={t("workspace.reportPhaseBody")}
+              image="/images/indore-stonework-arch.jpg"
+              tone="ivory"
+            />
 
             {errorMsg && (
               <div
@@ -636,10 +639,10 @@ export default function ReportPage() {
                 type="submit"
                 disabled={createIncident.isPending || !withinBbox}
                 data-testid="report-submit-btn"
-                className="inline-flex h-9 items-center gap-2 rounded-sm bg-signal px-5 text-xs font-semibold text-surface-base hover:bg-signal-hover disabled:opacity-50"
+                className="inline-flex h-10 items-center gap-2 rounded-sm bg-forest px-6 text-xs font-semibold tracking-wide text-ivory shadow-editorial transition-all duration-200 hover:bg-forest-hover disabled:opacity-50"
               >
                 {createIncident.isPending && (
-                  <Loader2 className="h-3.5 w-3.5 animate-spin" strokeWidth={1.5} />
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" strokeWidth={1.6} />
                 )}
                 <span>
                   {createIncident.isPending
@@ -650,7 +653,7 @@ export default function ReportPage() {
             </div>
           </form>
         )}
-      </div>
+      </SurfaceFade>
     </CommandShell>
   );
 }

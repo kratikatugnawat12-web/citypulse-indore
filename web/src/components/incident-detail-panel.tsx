@@ -149,15 +149,15 @@ export function IncidentDetailPanel({ incidentId, onClose }: IncidentDetailPanel
             <div className="flex items-center gap-2">
               <span
                 data-testid="detail-short-code"
-                className="font-mono text-sm font-semibold text-ink-primary"
+                className="font-mono text-sm font-semibold text-forest"
               >
                 {incident.short_code}
               </span>
-              <span className="rounded-sm border border-line-strong bg-surface-panel px-1.5 py-0.5 font-mono text-[11px] font-medium text-signal">
+              <span className="rounded-sm border border-line-strong bg-surface-panel px-1.5 py-0.5 font-mono text-[10px] font-semibold text-signal">
                 {incident.category}
               </span>
             </div>
-            <div className="mt-1 text-sm font-medium text-ink-primary">{catLabel}</div>
+            <div className="mt-1 font-serif text-base font-medium text-ink-primary">{catLabel}</div>
           </div>
 
           <div className="flex flex-col items-end gap-1">
@@ -506,7 +506,7 @@ export function IncidentDetailPanel({ incidentId, onClose }: IncidentDetailPanel
               type="submit"
               disabled={transition.isPending}
               data-testid="officer-status-submit"
-              className="h-8 w-full rounded-sm bg-signal text-xs font-semibold text-surface-base hover:bg-signal-hover disabled:opacity-50"
+              className="h-9 w-full rounded-sm bg-forest text-xs font-semibold tracking-wide text-ivory transition-colors hover:bg-forest-hover disabled:opacity-50"
             >
               {transition.isPending ? t("updatingStatus") : t("updateStatusBtn")}
             </button>

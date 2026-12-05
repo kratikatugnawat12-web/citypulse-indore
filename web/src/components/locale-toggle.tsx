@@ -39,7 +39,7 @@ export function LocaleToggle({ isAuthenticated = false }: LocaleToggleProps) {
       disabled={pending}
       aria-label={t("switchLocaleAria")}
       data-testid="locale-toggle"
-      className="inline-flex h-7 items-center gap-1.5 rounded-sm border border-line-subtle bg-surface-raised px-2 font-mono text-xs text-ink-secondary transition-colors hover:border-line-strong hover:text-ink-primary disabled:opacity-50"
+      className="inline-flex h-8 items-center gap-1.5 rounded-sm border border-line-subtle bg-surface-raised px-2.5 font-mono text-[11px] text-ink-secondary transition-all duration-200 hover:border-gold hover:bg-surface-panel hover:text-forest disabled:opacity-50"
     >
       <Languages className="h-3.5 w-3.5" strokeWidth={1.5} />
       <span>{t("switchLocale")}</span>

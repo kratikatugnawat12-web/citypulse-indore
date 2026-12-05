@@ -7,13 +7,14 @@ import {
   CheckCircle2,
   Database,
   Loader2,
-  ShieldAlert,
   ShieldCheck,
 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { CommandShell } from "@/components/command-shell";
+import { EditorialPageBanner } from "@/components/editorial-visuals";
 import { IncidentDetailPanel } from "@/components/incident-detail-panel";
+import { SurfaceFade } from "@/components/motion-primitives";
 import {
   formatCityTime,
   INCIDENT_CATEGORIES,
@@ -99,29 +100,23 @@ export default function OfficerPage() {
 
   return (
     <CommandShell showMapBase={false}>
-      <div className="mx-auto flex max-w-6xl flex-col gap-4 pb-8">
-        <div className="rounded-sm border border-line-subtle bg-surface-raised p-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-signal">
-                <ShieldAlert className="h-4 w-4" strokeWidth={1.5} />
-                <span>{t("workspace.officerTitle")}</span>
-              </div>
-              <p className="mt-1 text-xs text-ink-secondary">
-                {t("workspace.officerBody", { count: overview?.active_officers ?? 0 })}
-              </p>
-            </div>
-
-            {/* Workspace mode tabs */}
-            <div className="flex items-center gap-1.5 rounded-sm border border-line-subtle bg-surface-base p-1 font-mono text-[11px]">
+      <SurfaceFade className="mx-auto flex max-w-6xl flex-col gap-5 pb-8">
+        <EditorialPageBanner
+          kicker="Field Dispatch & Triage"
+          title={t("workspace.officerTitle")}
+          description={t("workspace.officerBody", { count: overview?.active_officers ?? 0 })}
+          image="/images/indore-cartography-atlas.jpg"
+          tone="forest"
+          rightSlot={
+            <div className="flex items-center gap-1.5 rounded-sm border border-gold/35 bg-forest-deep/85 p-1 font-mono text-[11px]">
               <button
                 type="button"
                 data-testid="officer-tab-queue"
                 onClick={() => setActiveTab("queue")}
-                className={`rounded-sm px-2.5 py-1 transition-colors ${
+                className={`rounded-sm px-3 py-1.5 transition-all duration-150 ${
                   activeTab === "queue"
-                    ? "bg-signal text-surface-base font-semibold"
-                    : "text-ink-secondary hover:text-ink-primary"
+                    ? "bg-ivory font-semibold text-forest"
+                    : "text-sandstone hover:text-ivory"
                 }`}
               >
                 {t("workspace.officerTabQueue")}
@@ -130,73 +125,75 @@ export default function OfficerPage() {
                 type="button"
                 data-testid="officer-tab-collect"
                 onClick={() => setActiveTab("collect")}
-                className={`inline-flex items-center gap-1.5 rounded-sm px-2.5 py-1 transition-colors ${
+                className={`inline-flex items-center gap-1.5 rounded-sm px-3 py-1.5 transition-all duration-150 ${
                   activeTab === "collect"
-                    ? "bg-signal text-surface-base font-semibold"
-                    : "text-ink-secondary hover:text-ink-primary"
+                    ? "bg-ivory font-semibold text-forest"
+                    : "text-sandstone hover:text-ivory"
                 }`}
               >
-                <Database className="h-3.5 w-3.5" strokeWidth={1.5} />
+                <Database className="h-3.5 w-3.5" strokeWidth={1.6} />
                 <span>{t("workspace.officerTabCollect")}</span>
                 <span className="tabular-nums opacity-80">({trainingStats?.total ?? 0})</span>
               </button>
             </div>
+          }
+        />
+
+        {activeTab === "queue" && (
+          <div className="editorial-card flex flex-wrap items-center gap-2.5 rounded-sm px-4 py-3">
+            <select
+              aria-label="Filter category"
+              value={selectedCategory}
+              onChange={(e) => setSelectedCategory(e.target.value as CategoryCode | "ALL")}
+              className="h-8 rounded-sm border border-line-strong bg-surface-base px-2.5 font-mono text-xs text-ink-primary focus:border-signal focus:outline-none"
+            >
+              <option value="ALL">{t("incidents.allCategories")}</option>
+              {INCIDENT_CATEGORIES.map((c) => (
+                <option key={c.code} value={c.code}>
+                  {c.code} - {locale === "hi" ? c.labelHi : c.labelEn}
+                </option>
+              ))}
+            </select>
+
+            <select
+              aria-label="Filter status"
+              value={selectedStatus}
+              onChange={(e) => setSelectedStatus(e.target.value as IncidentStatus | "ALL")}
+              className="h-8 rounded-sm border border-line-strong bg-surface-base px-2.5 font-mono text-xs text-ink-primary focus:border-signal focus:outline-none"
+            >
+              <option value="ALL">{t("incidents.allStatuses")}</option>
+              {INCIDENT_STATUSES.map((st) => (
+                <option key={st} value={st}>
+                  {t(`incidents.statuses.${st}` as never)}
+                </option>
+              ))}
+            </select>
+
+            <select
+              aria-label="Sort order"
+              data-testid="officer-sort-select"
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value as "priority" | "newest")}
+              className="h-8 rounded-sm border border-signal/50 bg-signal-muted px-2.5 font-mono text-xs font-medium text-signal focus:border-signal focus:outline-none"
+            >
+              <option value="priority">Sort: PriorityAI score</option>
+              <option value="newest">Sort: Newest first</option>
+            </select>
           </div>
-
-          {activeTab === "queue" && (
-            <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-line-subtle pt-3">
-              <select
-                aria-label="Filter category"
-                value={selectedCategory}
-                onChange={(e) => setSelectedCategory(e.target.value as CategoryCode | "ALL")}
-                className="h-8 rounded-sm border border-line-strong bg-surface-base px-2.5 font-mono text-xs text-ink-primary"
-              >
-                <option value="ALL">{t("incidents.allCategories")}</option>
-                {INCIDENT_CATEGORIES.map((c) => (
-                  <option key={c.code} value={c.code}>
-                    {c.code} - {locale === "hi" ? c.labelHi : c.labelEn}
-                  </option>
-                ))}
-              </select>
-
-              <select
-                aria-label="Filter status"
-                value={selectedStatus}
-                onChange={(e) => setSelectedStatus(e.target.value as IncidentStatus | "ALL")}
-                className="h-8 rounded-sm border border-line-strong bg-surface-base px-2.5 font-mono text-xs text-ink-primary"
-              >
-                <option value="ALL">{t("incidents.allStatuses")}</option>
-                {INCIDENT_STATUSES.map((st) => (
-                  <option key={st} value={st}>
-                    {t(`incidents.statuses.${st}` as never)}
-                  </option>
-                ))}
-              </select>
-
-              <select
-                aria-label="Sort order"
-                data-testid="officer-sort-select"
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value as "priority" | "newest")}
-                className="h-8 rounded-sm border border-line-strong bg-surface-base px-2.5 font-mono text-xs text-signal"
-              >
-                <option value="priority">Sort: PriorityAI score</option>
-                <option value="newest">Sort: Newest first</option>
-              </select>
-            </div>
-          )}
-        </div>
+        )}
 
         {activeTab === "queue" ? (
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
             {/* Incident Queue */}
-            <div className="rounded-sm border border-line-subtle bg-surface-raised lg:col-span-7">
-              <div className="flex items-center justify-between border-b border-line-subtle px-4 py-2.5 font-mono text-[11px] uppercase tracking-wider text-ink-muted">
+            <div className="editorial-card rounded-sm lg:col-span-7">
+              <div className="flex items-center justify-between border-b border-line-subtle bg-surface-panel/55 px-4 py-3 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
                 <span>
-                  {t("workspace.openIncidents")}: {listData?.stats.open_count ?? 0}
+                  {t("workspace.openIncidents")}:{" "}
+                  <strong className="text-forest">{listData?.stats.open_count ?? 0}</strong>
                 </span>
                 <span>
-                  {t("workspace.resolvedIncidents")}: {listData?.stats.resolved_count ?? 0}
+                  {t("workspace.resolvedIncidents")}:{" "}
+                  <strong className="text-sev-ok">{listData?.stats.resolved_count ?? 0}</strong>
                 </span>
               </div>
 
@@ -222,8 +219,10 @@ export default function OfficerPage() {
                           type="button"
                           data-testid={`officer-row-${inc.short_code}`}
                           onClick={() => setSelectedId(inc.id)}
-                          className={`flex w-full items-center justify-between gap-3 px-4 py-3 text-left text-xs transition-colors ${
-                            selected ? "bg-surface-panel" : "hover:bg-surface-hover"
+                          className={`flex w-full items-center justify-between gap-3 border-l-2 px-4 py-3.5 text-left text-xs transition-all duration-150 ${
+                            selected
+                              ? "border-l-signal bg-surface-panel/75"
+                              : "border-l-transparent hover:border-l-gold hover:bg-surface-base/90"
                           }`}
                         >
                           <div className="min-w-0">
@@ -485,7 +484,7 @@ export default function OfficerPage() {
             </section>
           </div>
         )}
-      </div>
+      </SurfaceFade>
     </CommandShell>
   );
 }

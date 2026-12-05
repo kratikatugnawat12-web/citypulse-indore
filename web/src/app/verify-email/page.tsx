@@ -105,7 +105,7 @@ function VerifyEmailInner() {
             <button
               type="button"
               onClick={handleResend}
-              className="rounded-sm bg-signal px-3 py-1.5 text-xs font-medium text-surface-base hover:bg-signal-hover"
+              className="rounded-sm bg-forest px-3.5 py-2 text-xs font-medium text-ivory transition-colors hover:bg-forest-hover"
             >
               {t("resendVerification")}
             </button>

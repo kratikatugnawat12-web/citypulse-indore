@@ -1,14 +1,25 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, IBM_Plex_Sans, Noto_Sans_Devanagari } from "next/font/google";
+import {
+  IBM_Plex_Mono,
+  Manrope,
+  Noto_Sans_Devanagari,
+  Playfair_Display,
+} from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages } from "next-intl/server";
 import type { ReactNode } from "react";
 import { Providers } from "@/components/providers";
 import "./globals.css";
 
-const plexSans = IBM_Plex_Sans({
+const playfairDisplay = Playfair_Display({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-serif",
+  display: "swap",
+});
+
+const manrope = Manrope({
+  subsets: ["latin"],
   variable: "--font-sans",
   display: "swap",
 });
@@ -38,7 +49,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0e100f",
+  themeColor: "#173D32",
   width: "device-width",
   initialScale: 1,
 };
@@ -50,7 +61,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   return (
     <html
       lang={locale}
-      className={`${plexSans.variable} ${plexMono.variable} ${notoDevanagari.variable} dark`}
+      className={`${playfairDisplay.variable} ${manrope.variable} ${plexMono.variable} ${notoDevanagari.variable}`}
     >
       <body className="min-h-screen bg-surface-base font-sans text-ink-primary antialiased">
         <NextIntlClientProvider locale={locale} messages={messages}>

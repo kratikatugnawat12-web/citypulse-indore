@@ -7,7 +7,6 @@ import {
   Database,
   Play,
   RefreshCw,
-  Settings2,
   ShieldAlert,
   Sliders,
   Upload,
@@ -18,6 +17,8 @@ import {
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { CommandShell } from "@/components/command-shell";
+import { EditorialPageBanner } from "@/components/editorial-visuals";
+import { SurfaceFade } from "@/components/motion-primitives";
 import {
   formatCityTime,
   INCIDENT_CATEGORIES,
@@ -212,14 +213,17 @@ export default function AdminPage() {
 
   return (
     <CommandShell showMapBase={false}>
-      <div className="mx-auto max-w-5xl space-y-4 pb-8">
-        <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-signal">
-          <Settings2 className="h-4 w-4" strokeWidth={1.5} />
-          <span>{t("adminTitle")}</span>
-        </div>
+      <SurfaceFade className="mx-auto max-w-5xl space-y-5 pb-8">
+        <EditorialPageBanner
+          kicker="Municipal Control Ledger"
+          title={t("adminTitle")}
+          description="Manage live Indore data ingestion, RiskCast scoring, human moderation, ML model registry, PriorityAI weights, and operator accounts."
+          image="/images/indore-cartography-atlas.jpg"
+          tone="forest"
+        />
 
         {isLoading ? (
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
             {[0, 1, 2].map((i) => (
               <div
                 key={i}
@@ -232,37 +236,37 @@ export default function AdminPage() {
             Failed to load administration telemetry from the API.
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <div className="rounded-sm border border-line-subtle bg-surface-raised p-4">
-              <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-ink-muted">
-                <Users className="h-3.5 w-3.5" strokeWidth={1.5} />
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
+            <div className="editorial-card rounded-sm p-5">
+              <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-gold">
+                <Users className="h-3.5 w-3.5" strokeWidth={1.6} />
                 <span>{t("adminUsersTotal")}</span>
               </div>
-              <div className="mt-2 font-mono text-2xl tabular-nums text-ink-primary">
+              <div className="mt-2 font-serif text-3xl font-medium tabular-nums text-forest">
                 {data.total_users}
               </div>
             </div>
 
-            <div className="rounded-sm border border-line-subtle bg-surface-raised p-4">
-              <div className="text-[11px] uppercase tracking-wider text-ink-muted">
+            <div className="editorial-card rounded-sm p-5">
+              <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-gold">
                 {t("adminUsersVerified")}
               </div>
-              <div className="mt-2 font-mono text-2xl tabular-nums text-ink-primary">
+              <div className="mt-2 font-serif text-3xl font-medium tabular-nums text-forest">
                 {data.verified_users}
               </div>
             </div>
 
-            <div className="rounded-sm border border-line-subtle bg-surface-raised p-4">
-              <div className="text-[11px] uppercase tracking-wider text-ink-muted">
+            <div className="editorial-card rounded-sm p-5">
+              <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-gold">
                 {t("adminRoleBreakdown")}
               </div>
-              <div className="mt-2 space-y-1 font-mono text-xs tabular-nums">
+              <div className="mt-2.5 space-y-1 font-mono text-xs tabular-nums">
                 {Object.entries(data.users_by_role).map(([role, count]) => (
                   <div key={role} className="flex justify-between">
                     <span className="text-ink-secondary">
                       {t(`roleLabels.${role}` as never)}
                     </span>
-                    <span className="text-ink-primary">{count}</span>
+                    <span className="font-semibold text-forest">{count}</span>
                   </div>
                 ))}
               </div>
@@ -590,7 +594,7 @@ export default function AdminPage() {
                 type="submit"
                 disabled={updatePriorityWeights.isPending}
                 data-testid="priority-weights-save"
-                className="inline-flex h-8 items-center rounded-sm bg-signal px-4 font-mono text-xs font-semibold text-surface-base hover:bg-signal-hover disabled:opacity-50"
+                className="inline-flex h-9 items-center rounded-sm bg-forest px-5 font-mono text-xs font-semibold text-ivory transition-colors hover:bg-forest-hover disabled:opacity-50"
               >
                 {updatePriorityWeights.isPending ? "Saving..." : "Save PriorityAI weights"}
               </button>
@@ -828,7 +832,7 @@ export default function AdminPage() {
             </code>
           </p>
         </section>
-      </div>
+      </SurfaceFade>
     </CommandShell>
   );
 }
