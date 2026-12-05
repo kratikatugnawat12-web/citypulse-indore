@@ -208,6 +208,13 @@ function CityTwinWorkspace() {
                 <Sparkles className="h-3.5 w-3.5 text-gold-bright" strokeWidth={1.6} />
                 <span>Inspect RiskCast H3</span>
               </button>
+
+              <Link
+                href="/about"
+                className="inline-flex h-10 items-center gap-1.5 px-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-gold-bright underline-offset-4 transition-colors hover:text-ivory hover:underline"
+              >
+                <span>{t("nav.about")}</span>
+              </Link>
             </EditorialReveal>
           </div>
 

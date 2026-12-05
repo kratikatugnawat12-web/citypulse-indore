@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  BookOpen,
   ClipboardList,
   FilePlus2,
   Map as MapIcon,
@@ -146,6 +147,12 @@ export function CommandShell({
       label: t("nav.adminConsole"),
       icon: Settings2,
       visible: !user || user.role === "admin",
+    },
+    {
+      href: "/about",
+      label: t("nav.about"),
+      icon: BookOpen,
+      visible: true,
     },
   ];
 

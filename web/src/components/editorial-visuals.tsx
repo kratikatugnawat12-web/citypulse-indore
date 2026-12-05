@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { getActiveCity } from "@/config/city.config";
 
@@ -260,6 +261,9 @@ export function EditorialFooter() {
           </span>
         </div>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[10px] tabular-nums text-ink-muted">
+          <Link href="/about" className="text-forest underline-offset-4 hover:text-signal hover:underline">
+            About CityPulse
+          </Link>
           <span>
             {city.centerLat.toFixed(4)}N {city.centerLon.toFixed(4)}E
           </span>
