@@ -1,0 +1,37 @@
+# Lean production Dockerfile for Render.com Free Tier (512 MB RAM)
+# Includes FastAPI, PostGIS/Alembic, Redis, S3, OpenCV privacy blur, CivicSense, RiskCast & PriorityAI.
+# Omits PyTorch to stay comfortably within 512 MB RAM; UrbanEye routes cleanly to moderation.
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    OPENBLAS_NUM_THREADS=1 \
+    OMP_NUM_THREADS=1 \
+    PORT=10000
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libglib2.0-0 \
+    libgl1 \
+    libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN useradd -m -u 1000 appuser
+WORKDIR /app
+
+COPY api/requirements.txt /app/api/requirements.txt
+RUN pip install --no-cache-dir -r /app/api/requirements.txt
+
+COPY api /app/api
+COPY ml /app/ml
+COPY models /app/models
+
+RUN sed -i 's/\r$//' /app/api/start.sh \
+    && chmod +x /app/api/start.sh \
+    && chown -R appuser:appuser /app
+
+USER appuser
+WORKDIR /app/api
+
+EXPOSE 10000
+
+CMD ["/app/api/start.sh"]
