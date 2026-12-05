@@ -8,6 +8,7 @@ import {
   Map as MapIcon,
   Settings2,
   ShieldAlert,
+  Sparkles,
   X,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -147,6 +148,12 @@ export function CommandShell({
       label: t("nav.adminConsole"),
       icon: Settings2,
       visible: !user || user.role === "admin",
+    },
+    {
+      href: "/assistant",
+      label: t("nav.assistant"),
+      icon: Sparkles,
+      visible: true,
     },
     {
       href: "/about",

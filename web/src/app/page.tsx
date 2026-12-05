@@ -72,19 +72,28 @@ function CityTwinWorkspace() {
   const searchParams = useSearchParams();
   const denied = searchParams.get("denied");
   const initialIncidentParam = searchParams.get("incident");
+  const initialCategoryParam = searchParams.get("category") as CategoryCode | null;
+  const initialLayerParam = searchParams.get("layer");
+  const initialRiskCatParam = searchParams.get("risk_cat") as CategoryCode | null;
+  const validCodes = new Set<string>(INCIDENT_CATEGORIES.map((c) => c.code));
+  const hasMapDeepLink = Boolean(initialIncidentParam || initialCategoryParam || initialLayerParam);
 
-  const [showHero, setShowHero] = useState(!initialIncidentParam);
-  const [selectedCategories, setSelectedCategories] = useState<CategoryCode[]>([]);
+  const [showHero, setShowHero] = useState(!hasMapDeepLink);
+  const [selectedCategories, setSelectedCategories] = useState<CategoryCode[]>(
+    initialCategoryParam && validCodes.has(initialCategoryParam) ? [initialCategoryParam] : [],
+  );
   const [selectedStatus, setSelectedStatus] = useState<IncidentStatus | "ALL">("ALL");
   const [selectedModeration, setSelectedModeration] = useState<ModerationStatus | "ALL">("ALL");
   const [timeWindowIdx, setTimeWindowIdx] = useState<number>(3);
   const [showIncidentsLayer, setShowIncidentsLayer] = useState(true);
-  const [showHotspotsLayer, setShowHotspotsLayer] = useState(false);
+  const [showHotspotsLayer, setShowHotspotsLayer] = useState(initialLayerParam === "hotspots");
   const [showWaterwaysLayer, setShowWaterwaysLayer] = useState(true);
   const [showLowLyingLayer, setShowLowLyingLayer] = useState(false);
   const [showWardsLayer, setShowWardsLayer] = useState(false);
-  const [showRiskLayer, setShowRiskLayer] = useState(false);
-  const [riskCategory, setRiskCategory] = useState<CategoryCode>("WTR");
+  const [showRiskLayer, setShowRiskLayer] = useState(initialLayerParam === "riskcast");
+  const [riskCategory, setRiskCategory] = useState<CategoryCode>(
+    initialRiskCatParam && validCodes.has(initialRiskCatParam) ? initialRiskCatParam : "WTR",
+  );
   const [riskHorizon, setRiskHorizon] = useState<48 | 168>(48);
   const [selectedRiskHex, setSelectedRiskHex] = useState<SelectedRiskHex | null>(null);
   const [showBoundaryLayer, setShowBoundaryLayer] = useState(true);

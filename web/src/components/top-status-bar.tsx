@@ -193,6 +193,14 @@ export function TopStatusBar({ onOpenShortcuts }: TopStatusBarProps) {
         )}
 
         <Link
+          href="/assistant"
+          data-testid="topbar-assistant-link"
+          className="hidden h-8 items-center rounded-sm border border-transparent px-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-signal transition-colors hover:border-line-subtle hover:bg-surface-base hover:text-forest md:inline-flex"
+        >
+          {t("nav.assistant")}
+        </Link>
+
+        <Link
           href="/about"
           data-testid="topbar-about-link"
           className="hidden h-8 items-center rounded-sm border border-transparent px-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-secondary transition-colors hover:border-line-subtle hover:bg-surface-base hover:text-forest sm:inline-flex"

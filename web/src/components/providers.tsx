@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MotionConfig } from "framer-motion";
 import { useState, type ReactNode } from "react";
 import { PaperGrainOverlay } from "@/components/editorial-visuals";
+import { PulseFloatingWidget } from "@/components/pulse-floating-widget";
 
 export function Providers({ children }: { children: ReactNode }) {
   const [queryClient] = useState(
@@ -23,6 +24,7 @@ export function Providers({ children }: { children: ReactNode }) {
       <MotionConfig reducedMotion="user">
         <PaperGrainOverlay />
         {children}
+        <PulseFloatingWidget />
       </MotionConfig>
     </QueryClientProvider>
   );

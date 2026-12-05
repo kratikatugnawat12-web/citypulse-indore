@@ -1068,6 +1068,7 @@ export default function AboutPage() {
                     ["/my-reports", "My Reports"],
                     ["/officer", "Officer Queue"],
                     ["/admin", "Admin Console"],
+                    ["/assistant", "PulseAI Assistant"],
                     ["/login", "Sign In"],
                   ] as const
                 ).map(([href, label]) => (
