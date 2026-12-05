@@ -23,6 +23,7 @@ import {
   type CategoryCode,
 } from "@/config/city.config";
 import { ApiError } from "@/lib/api";
+import { compressImageForUpload } from "@/lib/image-compress";
 import {
   useCreateIncident,
   useInspectPhoto,
@@ -78,16 +79,18 @@ export default function ReportPage() {
       return;
     }
 
-    const nextEntries: AttachedPhoto[] = toAdd.map((file) => ({
+    const processed = await Promise.all(toAdd.map((f) => compressImageForUpload(f)));
+    const readyFiles = processed.map((p) => p.file);
+    const nextEntries: AttachedPhoto[] = readyFiles.map((file) => ({
       file,
       previewUrl: URL.createObjectURL(file),
     }));
     const isFirstPhoto = photos.length === 0;
     setPhotos((prev) => [...prev, ...nextEntries]);
 
-    if (isFirstPhoto && toAdd[0]) {
+    if (isFirstPhoto && readyFiles[0]) {
       try {
-        const info = await inspectPhoto.mutateAsync(toAdd[0]);
+        const info = await inspectPhoto.mutateAsync(readyFiles[0]);
         if (info.exif_lat !== null && info.exif_lon !== null) {
           if (info.within_city_bbox) {
             setLat(info.exif_lat);
@@ -112,7 +115,7 @@ export default function ReportPage() {
 
       try {
         const analysis = await analyzeDraft.mutateAsync({
-          photo: toAdd[0],
+          photo: readyFiles[0],
           text: description,
         });
         setMlPreview(analysis);
@@ -216,11 +219,15 @@ export default function ReportPage() {
       setConfirmed(res);
     } catch (err) {
       if (err instanceof ApiError) {
-        setErrorMsg(
-          t(`incidents.errors.${err.detail.code}` as never, {
-            defaultValue: err.detail.message,
-          }),
-        );
+        if (err.status === 413) {
+          setErrorMsg(t("incidents.errors.image_too_large"));
+        } else {
+          setErrorMsg(
+            t(`incidents.errors.${err.detail.code}` as never, {
+              defaultValue: err.detail.message,
+            }),
+          );
+        }
       } else {
         setErrorMsg(t("incidents.errors.generic"));
       }
@@ -621,7 +628,10 @@ export default function ReportPage() {
               )}
             </section>
 
-            <div className="flex justify-end">
+            <div className="flex flex-wrap items-center justify-end gap-3">
+              {errorMsg && (
+                <span className="mr-auto text-xs text-sev-critical">{errorMsg}</span>
+              )}
               <button
                 type="submit"
                 disabled={createIncident.isPending || !withinBbox}

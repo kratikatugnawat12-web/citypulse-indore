@@ -21,6 +21,7 @@ import {
 } from "@/config/city.config";
 import { ApiError } from "@/lib/api";
 import { useCurrentUser } from "@/lib/auth";
+import { compressImageForUpload } from "@/lib/image-compress";
 import {
   ALLOWED_NEXT_STATUSES,
   STATUS_COLORS,
@@ -106,7 +107,10 @@ export function IncidentDetailPanel({ incidentId, onClose }: IncidentDetailPanel
     if (note.trim()) fd.append("note", note.trim());
     fd.append("assign_to_me", assignToMe ? "true" : "false");
     fd.append("photo_kind", selectedNext === "resolved" ? "after" : photoKind);
-    if (photoFile) fd.append("photo", photoFile);
+    if (photoFile) {
+      const { file: readyPhoto } = await compressImageForUpload(photoFile);
+      fd.append("photo", readyPhoto);
+    }
 
     try {
       await transition.mutateAsync({ incidentId: incident.id, formData: fd });
