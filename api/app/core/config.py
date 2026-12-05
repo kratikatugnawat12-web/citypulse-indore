@@ -98,6 +98,18 @@ class Settings(BaseSettings):
         default=50, alias="RISKCAST_MIN_LOCAL_INCIDENTS"
     )
 
+    @field_validator("database_url", "test_database_url", mode="before")
+    @classmethod
+    def _normalize_postgres_driver(cls, v: object) -> object:
+        if not isinstance(v, str):
+            return v
+        s = v.strip()
+        if s.startswith("postgres://"):
+            return "postgresql+psycopg://" + s[len("postgres://") :]
+        if s.startswith("postgresql://"):
+            return "postgresql+psycopg://" + s[len("postgresql://") :]
+        return s
+
     @field_validator("google_client_id", "google_client_secret", "smtp_user", "smtp_password",
                      "cookie_domain", mode="before")
     @classmethod
