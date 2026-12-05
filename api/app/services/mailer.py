@@ -124,6 +124,12 @@ def check_health() -> None:
             },
             timeout=5.0,
         )
+        if resp.status_code >= 400:
+            log.warning(
+                "Brevo health check failed (%s): %s",
+                resp.status_code,
+                resp.text[:300],
+            )
         resp.raise_for_status()
         return
     with socket.create_connection((s.smtp_host, s.smtp_port), timeout=2):

@@ -115,7 +115,16 @@ class Settings(BaseSettings):
                      "brevo_api_key", "cookie_domain", mode="before")
     @classmethod
     def _blank_to_none(cls, v: object) -> object:
-        return None if isinstance(v, str) and not v.strip() else v
+        if not isinstance(v, str):
+            return v
+        stripped = v.strip()
+        return stripped or None
+
+    @field_validator("redis_url", "web_origin", "s3_endpoint", "s3_access_key",
+                     "s3_secret_key", "s3_bucket", "s3_region", "mail_from", mode="before")
+    @classmethod
+    def _strip_env(cls, v: object) -> object:
+        return v.strip() if isinstance(v, str) else v
 
     @property
     def city(self) -> CityConfig:

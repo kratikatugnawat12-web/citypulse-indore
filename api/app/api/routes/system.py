@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 import time
 from typing import Literal
 
@@ -14,6 +15,7 @@ from app.core.config import get_settings
 from app.core.db import engine, utcnow
 from app.services import mailer, storage
 
+log = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/system", tags=["system"])
 
 
@@ -37,6 +39,7 @@ def _timed(name: str, fn) -> ServiceStatus:  # noqa: ANN001
         return ServiceStatus(name=name, status="up",
                              latency_ms=round((time.perf_counter() - t0) * 1000, 1))
     except Exception as exc:  # noqa: BLE001
+        log.warning("system check %s failed: %s: %s", name, type(exc).__name__, exc)
         return ServiceStatus(name=name, status="down", latency_ms=None, detail=type(exc).__name__)
 
 

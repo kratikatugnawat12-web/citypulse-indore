@@ -75,6 +75,7 @@ def test_check_health_uses_brevo_account_endpoint(monkeypatch) -> None:  # noqa:
         called["url"] = url
         called["headers"] = headers
         resp = MagicMock()
+        resp.status_code = 200
         resp.raise_for_status = MagicMock()
         return resp
 
