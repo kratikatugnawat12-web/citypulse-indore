@@ -1,0 +1,17 @@
+{
+  "name": "CityPulse Indore",
+  "short_name": "CityPulse",
+  "description": "Urban infrastructure intelligence and prioritisation platform for Indore, Madhya Pradesh.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0e100f",
+  "theme_color": "#0e100f",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

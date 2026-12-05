@@ -1,0 +1,62 @@
+{
+  "module": "urbaneye",
+  "version": "urbaneye_v1",
+  "arch": "mobilenet_v3_small",
+  "trained_at": "2026-12-04T18:39:17.147128+00:00",
+  "is_baseline": true,
+  "dataset_name": "Programmer-RD-AI/road-issues-detection-dataset (PTH,GAR,INF)",
+  "splits": {
+    "train": 942,
+    "val": 204,
+    "test_held_out": 204
+  },
+  "metrics": {
+    "accuracy": 0.9902,
+    "macro_f1": 0.9902,
+    "eval_samples": 204,
+    "per_class": {
+      "GAR": {
+        "precision": 1.0,
+        "recall": 0.9706,
+        "f1": 0.9851,
+        "support": 68
+      },
+      "INF": {
+        "precision": 0.9855,
+        "recall": 1.0,
+        "f1": 0.9927,
+        "support": 68
+      },
+      "PTH": {
+        "precision": 0.9855,
+        "recall": 1.0,
+        "f1": 0.9927,
+        "support": 68
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "GAR",
+        "INF",
+        "PTH"
+      ],
+      "matrix": [
+        [
+          66,
+          1,
+          1
+        ],
+        [
+          0,
+          68,
+          0
+        ],
+        [
+          0,
+          0,
+          68
+        ]
+      ]
+    }
+  }
+}

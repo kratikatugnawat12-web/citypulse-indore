@@ -1,0 +1,136 @@
+{
+  "module": "riskcast",
+  "version": "riskcast_v1",
+  "trained_at": "2026-12-04T16:21:56.711731+00:00",
+  "is_baseline": true,
+  "dataset_name": "public_311_baseline:public_311.csv (8000 rows)",
+  "validation": "H3-res6 GroupKFold spatial cross-validation",
+  "metrics": {
+    "macro_f1": 0.5739,
+    "mean_roc_auc": 0.5739,
+    "mean_pr_auc": 0.3398,
+    "eval_samples": 41305,
+    "per_target": {
+      "GAR_48": {
+        "category": "GAR",
+        "horizon_hours": 48,
+        "spatial_cv_folds": 5,
+        "spatial_groups": 29,
+        "eval_samples": 5257,
+        "positive_rate": 0.3222,
+        "roc_auc": 0.6184,
+        "pr_auc": 0.4368,
+        "brier_score": 0.2381,
+        "precision_at_top10pct": 0.5095
+      },
+      "GAR_168": {
+        "category": "GAR",
+        "horizon_hours": 168,
+        "spatial_cv_folds": 5,
+        "spatial_groups": 29,
+        "eval_samples": 3004,
+        "positive_rate": 0.6721,
+        "roc_auc": 0.6203,
+        "pr_auc": 0.7608,
+        "brier_score": 0.2135,
+        "precision_at_top10pct": 0.8
+      },
+      "INF_48": {
+        "category": "INF",
+        "horizon_hours": 48,
+        "spatial_cv_folds": 5,
+        "spatial_groups": 29,
+        "eval_samples": 5257,
+        "positive_rate": 0.0346,
+        "roc_auc": 0.5314,
+        "pr_auc": 0.041,
+        "brier_score": 0.1901,
+        "precision_at_top10pct": 0.0551
+      },
+      "INF_168": {
+        "category": "INF",
+        "horizon_hours": 168,
+        "spatial_cv_folds": 5,
+        "spatial_groups": 29,
+        "eval_samples": 3004,
+        "positive_rate": 0.0962,
+        "roc_auc": 0.5309,
+        "pr_auc": 0.1253,
+        "brier_score": 0.2253,
+        "precision_at_top10pct": 0.1467
+      },
+      "LGT_48": {
+        "category": "LGT",
+        "horizon_hours": 48,
+        "spatial_cv_folds": 5,
+        "spatial_groups": 29,
+        "eval_samples": 5257,
+        "positive_rate": 0.143,
+        "roc_auc": 0.5998,
+        "pr_auc": 0.2048,
+        "brier_score": 0.2284,
+        "precision_at_top10pct": 0.249
+      },
+      "LGT_168": {
+        "category": "LGT",
+        "horizon_hours": 168,
+        "spatial_cv_folds": 5,
+        "spatial_groups": 29,
+        "eval_samples": 3004,
+        "positive_rate": 0.3469,
+        "roc_auc": 0.5471,
+        "pr_auc": 0.4053,
+        "brier_score": 0.2509,
+        "precision_at_top10pct": 0.4767
+      },
+      "PTH_48": {
+        "category": "PTH",
+        "horizon_hours": 48,
+        "spatial_cv_folds": 5,
+        "spatial_groups": 29,
+        "eval_samples": 5257,
+        "positive_rate": 0.1497,
+        "roc_auc": 0.5595,
+        "pr_auc": 0.1962,
+        "brier_score": 0.2348,
+        "precision_at_top10pct": 0.2414
+      },
+      "PTH_168": {
+        "category": "PTH",
+        "horizon_hours": 168,
+        "spatial_cv_folds": 5,
+        "spatial_groups": 29,
+        "eval_samples": 3004,
+        "positive_rate": 0.3622,
+        "roc_auc": 0.5399,
+        "pr_auc": 0.4258,
+        "brier_score": 0.2496,
+        "precision_at_top10pct": 0.5467
+      },
+      "WTR_48": {
+        "category": "WTR",
+        "horizon_hours": 48,
+        "spatial_cv_folds": 5,
+        "spatial_groups": 29,
+        "eval_samples": 5257,
+        "positive_rate": 0.1805,
+        "roc_auc": 0.5953,
+        "pr_auc": 0.2532,
+        "brier_score": 0.2334,
+        "precision_at_top10pct": 0.3213
+      },
+      "WTR_168": {
+        "category": "WTR",
+        "horizon_hours": 168,
+        "spatial_cv_folds": 5,
+        "spatial_groups": 29,
+        "eval_samples": 3004,
+        "positive_rate": 0.4351,
+        "roc_auc": 0.5968,
+        "pr_auc": 0.5484,
+        "brier_score": 0.2428,
+        "precision_at_top10pct": 0.64
+      }
+    }
+  }
+}

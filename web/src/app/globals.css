@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body {
+    height: 100%;
+    background-color: #0e100f;
+    color: #ecefe9;
+    font-feature-settings: "tnum" 1, "cv02" 1;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  *:focus-visible {
+    outline: 1.5px solid #e07a24;
+    outline-offset: 2px;
+  }
+}
+
+/* Operational scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0e100f;
+}
+::-webkit-scrollbar-thumb {
+  background: #2b332f;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3d4843;
+}
+
+/* MapLibre / Mapbox dark control overrides */
+.maplibregl-ctrl-group,
+.mapboxgl-ctrl-group {
+  background: #141716 !important;
+  border: 1px solid #262c29 !important;
+  border-radius: 3px !important;
+  box-shadow: none !important;
+}
+
+.maplibregl-ctrl-group button,
+.mapboxgl-ctrl-group button {
+  border-color: #262c29 !important;
+}
+
+.maplibregl-ctrl-group button + button,
+.mapboxgl-ctrl-group button + button {
+  border-top: 1px solid #262c29 !important;
+}
+
+.maplibregl-ctrl-icon,
+.mapboxgl-ctrl-icon {
+  filter: invert(0.85);
+}
+
+.maplibregl-ctrl-attrib,
+.mapboxgl-ctrl-attrib {
+  background: rgba(14, 16, 15, 0.85) !important;
+  color: #727c76 !important;
+  font-size: 10px !important;
+  border-top: 1px solid #262c29;
+  border-left: 1px solid #262c29;
+}
+
+.maplibregl-ctrl-attrib a,
+.mapboxgl-ctrl-attrib a {
+  color: #a7b0aa !important;
+}
