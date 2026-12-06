@@ -6,7 +6,7 @@
  * returned untouched to preserve original EXIF GPS metadata.
  */
 
-const MAX_BYTES_PER_PHOTO = 1_200_000;
+const MAX_BYTES_PER_PHOTO = 900_000;
 const MAX_DIMENSION_PX = 1600;
 const FALLBACK_DIMENSION_PX = 1024;
 
