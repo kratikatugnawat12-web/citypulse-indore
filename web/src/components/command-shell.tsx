@@ -4,8 +4,13 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   BookOpen,
   ClipboardList,
+  Clock,
+  Cpu,
   FilePlus2,
+  FileText,
+  Globe2,
   Map as MapIcon,
+  Recycle,
   Settings2,
   ShieldAlert,
   Sparkles,
@@ -163,6 +168,14 @@ export function CommandShell({
     },
   ];
 
+  const intelligenceNavItems = [
+    { href: "/cleanliness", label: "Cleanliness", icon: Recycle },
+    { href: "/intelligence", label: "Explainable AI", icon: Cpu },
+    { href: "/time-travel", label: "Time-Travel Map", icon: Clock },
+    { href: "/digital-twin", label: "Digital Twin", icon: Globe2 },
+    { href: "/reports", label: "Civic Reports", icon: FileText },
+  ];
+
   const hasHeroFlow = Boolean(heroSlot && showMapBase);
 
   return (
@@ -226,6 +239,43 @@ export function CommandShell({
                   </Link>
                 );
               })}
+          </div>
+
+          <div className="relative z-10 mt-4 border-t border-gold/20 pt-3">
+            <div className="mb-2 hidden px-4 font-mono text-[9px] uppercase tracking-[0.22em] text-gold-bright/85 sm:block">
+              Intelligence Suite
+            </div>
+            <div className="flex flex-col gap-0.5 px-2">
+              {intelligenceNavItems.map((item) => {
+                const active = pathname.startsWith(item.href);
+                const Icon = item.icon;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={`group relative flex items-center gap-3 rounded-sm px-2.5 py-2 text-xs transition-all duration-200 ${
+                      active
+                        ? "bg-forest-deep/90 font-medium text-ivory shadow-sm"
+                        : "text-sandstone/75 hover:bg-forest-hover/70 hover:text-ivory"
+                    }`}
+                  >
+                    {active && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-y-1.5 left-0 w-0.5 rounded-r bg-gold-bright"
+                      />
+                    )}
+                    <Icon
+                      className={`h-3.5 w-3.5 shrink-0 transition-colors ${
+                        active ? "text-gold-bright" : "text-sandstone/60 group-hover:text-gold-bright"
+                      }`}
+                      strokeWidth={1.6}
+                    />
+                    <span className="hidden truncate sm:inline">{item.label}</span>
+                  </Link>
+                );
+              })}
+            </div>
           </div>
 
           <div className="relative z-10 mt-auto hidden border-t border-gold/20 px-4 pt-3.5 sm:block">

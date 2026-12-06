@@ -100,6 +100,12 @@ export interface IncidentSummary {
   thumbnail_url: string | null;
   photo_count: number;
   priority: PriorityScore | null;
+  department?: string | null;
+  work_order_ref?: string | null;
+  sla_due_at?: string | null;
+  inspection_notes?: string | null;
+  closure_verified_at?: string | null;
+  is_overdue?: boolean;
   resolved_at: string | null;
   created_at: string;
   updated_at: string;

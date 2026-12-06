@@ -924,6 +924,8 @@ export async function POST(request: NextRequest) {
       }`,
       "",
       "**Complaint lifecycle statuses in CityPulse:** `reported` -> `verified` -> `assigned` -> `in_progress` -> `resolved`.",
+      "",
+      "**Navigate CityPulse Intelligence Suite:** `/cleanliness` (Cleanliness Intelligence), `/intelligence` (Explainable AI & Duplicate Review), `/time-travel` (Historical Time-Travel Map), `/digital-twin` (Urban Digital Twin), `/reports` (Printable Municipal Reports).",
     ].join("\n");
 
     if (total > 0) {

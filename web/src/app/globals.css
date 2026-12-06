@@ -151,3 +151,17 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Clean archival PDF export for Smart Municipal Reports (/reports) */
+@media print {
+  header,
+  nav,
+  footer,
+  [data-testid="pulseai-floating-btn"] {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #202521 !important;
+  }
+}

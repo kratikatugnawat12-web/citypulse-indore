@@ -16,6 +16,7 @@ from app.api.routes import (
     auth,
     google_oauth,
     incidents,
+    intelligence,
     layers,
     ml_ops,
     risk_priority,
@@ -77,6 +78,7 @@ async def _validation(_: Request, exc: RequestValidationError) -> JSONResponse:
 app.include_router(auth.router)
 app.include_router(google_oauth.router)
 app.include_router(incidents.router)
+app.include_router(intelligence.router)
 app.include_router(layers.router)
 app.include_router(ml_ops.router)
 app.include_router(risk_priority.router)

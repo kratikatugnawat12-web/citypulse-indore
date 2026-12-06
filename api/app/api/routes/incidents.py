@@ -155,6 +155,16 @@ def _summary_out(
         thumbnail_url=thumb,
         photo_count=len(inc.photos),
         priority=_priority_out(priority_score),
+        department=inc.department,
+        work_order_ref=inc.work_order_ref,
+        sla_due_at=inc.sla_due_at,
+        inspection_notes=inc.inspection_notes,
+        closure_verified_at=inc.closure_verified_at,
+        is_overdue=bool(
+            inc.sla_due_at
+            and inc.status != IncidentStatus.resolved
+            and inc.sla_due_at < utcnow()
+        ),
         resolved_at=inc.resolved_at,
         created_at=inc.created_at,
         updated_at=inc.updated_at,

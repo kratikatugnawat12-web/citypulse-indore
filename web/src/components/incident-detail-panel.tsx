@@ -22,6 +22,7 @@ import {
 import { ApiError } from "@/lib/api";
 import { useCurrentUser } from "@/lib/auth";
 import { compressImageForUpload } from "@/lib/image-compress";
+import { useUpdateWorkflow } from "@/lib/intelligence";
 import {
   ALLOWED_NEXT_STATUSES,
   STATUS_COLORS,
@@ -44,6 +45,7 @@ export function IncidentDetailPanel({ incidentId, onClose }: IncidentDetailPanel
   const { data: incident, isLoading, isError } = useIncidentDetail(incidentId);
   const transition = useTransitionStatus();
   const correctLabel = useCorrectIncidentLabel();
+  const updateWorkflow = useUpdateWorkflow();
 
   const [nextStatus, setNextStatus] = useState<IncidentStatus | "">("");
   const [note, setNote] = useState("");
@@ -53,6 +55,11 @@ export function IncidentDetailPanel({ incidentId, onClose }: IncidentDetailPanel
   const [actionError, setActionError] = useState<string | null>(null);
   const [correctedCat, setCorrectedCat] = useState<CategoryCode | "">("");
   const [labelSavedMsg, setLabelSavedMsg] = useState<string | null>(null);
+  const [deptInput, setDeptInput] = useState("");
+  const [workOrderInput, setWorkOrderInput] = useState("");
+  const [slaDateInput, setSlaDateInput] = useState("");
+  const [inspectionInput, setInspectionInput] = useState("");
+  const [workflowMsg, setWorkflowMsg] = useState<string | null>(null);
 
   if (isLoading) {
     return (
@@ -95,6 +102,45 @@ export function IncidentDetailPanel({ incidentId, onClose }: IncidentDetailPanel
       setCorrectedCat("");
     } catch (err) {
       setActionError(err instanceof ApiError ? err.detail.message : t("errors.generic"));
+    }
+  }
+
+  async function handleSaveWorkflow(e: React.FormEvent) {
+    e.preventDefault();
+    if (!incident) return;
+    setWorkflowMsg(null);
+    setActionError(null);
+    try {
+      await updateWorkflow.mutateAsync({
+        incidentId: incident.id,
+        payload: {
+          department: deptInput || incident.department || null,
+          work_order_ref: workOrderInput || incident.work_order_ref || null,
+          sla_due_at: slaDateInput ? new Date(slaDateInput).toISOString() : undefined,
+          inspection_notes: inspectionInput || incident.inspection_notes || null,
+        },
+      });
+      setWorkflowMsg("Workflow record saved.");
+    } catch (err) {
+      setActionError(err instanceof ApiError ? err.detail.message : "Could not save workflow.");
+    }
+  }
+
+  async function handleToggleClosureVerify() {
+    if (!incident) return;
+    setWorkflowMsg(null);
+    try {
+      await updateWorkflow.mutateAsync({
+        incidentId: incident.id,
+        payload: { verify_closure: !incident.closure_verified_at },
+      });
+      setWorkflowMsg(
+        incident.closure_verified_at
+          ? "Closure verification cleared."
+          : "Human closure verification recorded.",
+      );
+    } catch (err) {
+      setActionError(err instanceof ApiError ? err.detail.message : "Verification update failed.");
     }
   }
 
@@ -354,7 +400,162 @@ export function IncidentDetailPanel({ incidentId, onClose }: IncidentDetailPanel
             ))}
           </div>
         )}
+
+        {/* Before & After Comparison when both evidence/before and after resolution photos exist */}
+        {(() => {
+          const beforeImg =
+            incident.photos.find((p) => p.kind === "before") ??
+            incident.photos.find((p) => p.kind === "evidence");
+          const afterImg = incident.photos.find((p) => p.kind === "after");
+          if (!beforeImg || !afterImg) return null;
+          return (
+            <div className="mt-3 rounded-sm border border-gold/50 bg-surface-base p-2.5">
+              <div className="mb-2 font-mono text-[10px] uppercase tracking-[0.16em] text-gold">
+                Before &amp; After Resolution Comparison
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <div>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={beforeImg.url}
+                    alt="Before"
+                    className="h-28 w-full rounded-sm border border-line-subtle object-cover"
+                  />
+                  <div className="mt-1 font-mono text-[9px] uppercase text-ink-muted">Before</div>
+                </div>
+                <div>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={afterImg.url}
+                    alt="After resolution"
+                    className="h-28 w-full rounded-sm border border-sev-ok/50 object-cover"
+                  />
+                  <div className="mt-1 font-mono text-[9px] uppercase text-sev-ok">After</div>
+                </div>
+              </div>
+            </div>
+          );
+        })()}
       </div>
+
+      {/* Municipal Workflow: Department, Work-Order, SLA & Human Closure Verification */}
+      {(incident.department || incident.work_order_ref || incident.sla_due_at || isOfficer) && (
+        <div className="bg-surface-base/60 p-4">
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-gold">
+              Municipal Workflow &amp; SLA
+            </span>
+            <div className="flex items-center gap-1.5 font-mono text-[10px]">
+              {incident.is_overdue && (
+                <span className="rounded-sm border border-sev-critical/50 bg-sev-critical/10 px-1.5 py-0.5 font-semibold text-sev-critical">
+                  OVERDUE SLA
+                </span>
+              )}
+              {incident.closure_verified_at && (
+                <span className="rounded-sm border border-sev-ok/40 bg-forest-muted px-1.5 py-0.5 text-sev-ok">
+                  HUMAN VERIFIED
+                </span>
+              )}
+            </div>
+          </div>
+
+          {(incident.department || incident.work_order_ref || incident.inspection_notes) && (
+            <div className="mb-3 space-y-1 font-mono text-[11px] text-ink-secondary">
+              {incident.department && (
+                <div>
+                  Dept: <span className="text-forest">{incident.department}</span>
+                </div>
+              )}
+              {incident.work_order_ref && (
+                <div>
+                  Work Order: <span className="text-forest">{incident.work_order_ref}</span>
+                </div>
+              )}
+              {incident.sla_due_at && (
+                <div>
+                  SLA Due:{" "}
+                  <span className="tabular-nums text-ink-primary">
+                    {formatCityTime(incident.sla_due_at)}
+                  </span>
+                </div>
+              )}
+              {incident.inspection_notes && (
+                <p className="font-sans text-xs text-ink-secondary">
+                  Inspection: {incident.inspection_notes}
+                </p>
+              )}
+            </div>
+          )}
+
+          {isOfficer && (
+            <form onSubmit={handleSaveWorkflow} className="space-y-2">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                <select
+                  aria-label="Assign department"
+                  value={deptInput || incident.department || ""}
+                  onChange={(e) => setDeptInput(e.target.value)}
+                  className="h-8 rounded-sm border border-line-strong bg-surface-raised px-2 font-mono text-[11px] text-ink-primary"
+                >
+                  <option value="">Select department...</option>
+                  <option value="Solid Waste & Sanitation">Solid Waste &amp; Sanitation</option>
+                  <option value="Stormwater & Drainage">Stormwater &amp; Drainage</option>
+                  <option value="Roads & Bridges">Roads &amp; Bridges</option>
+                  <option value="Street Lighting & Electrical">
+                    Street Lighting &amp; Electrical
+                  </option>
+                  <option value="Civil Infrastructure">Civil Infrastructure</option>
+                  <option value="General Municipal Works">General Municipal Works</option>
+                </select>
+                <input
+                  type="text"
+                  placeholder="Work-order ref (e.g. IMC-WO-104)"
+                  value={workOrderInput || incident.work_order_ref || ""}
+                  onChange={(e) => setWorkOrderInput(e.target.value)}
+                  className="h-8 rounded-sm border border-line-subtle bg-surface-raised px-2 font-mono text-[11px] text-ink-primary placeholder:text-ink-muted"
+                />
+              </div>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                <input
+                  type="datetime-local"
+                  aria-label="SLA target date"
+                  value={slaDateInput}
+                  onChange={(e) => setSlaDateInput(e.target.value)}
+                  className="h-8 rounded-sm border border-line-subtle bg-surface-raised px-2 font-mono text-[11px] text-ink-primary"
+                />
+                <input
+                  type="text"
+                  placeholder="Field inspection findings"
+                  value={inspectionInput || incident.inspection_notes || ""}
+                  onChange={(e) => setInspectionInput(e.target.value)}
+                  className="h-8 rounded-sm border border-line-subtle bg-surface-raised px-2 text-xs text-ink-primary placeholder:text-ink-muted"
+                />
+              </div>
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                <button
+                  type="submit"
+                  disabled={updateWorkflow.isPending}
+                  className="h-7 rounded-sm border border-forest bg-forest px-3 font-mono text-[10px] font-medium text-ivory hover:bg-forest-hover disabled:opacity-50"
+                >
+                  Save workflow
+                </button>
+                <button
+                  type="button"
+                  disabled={updateWorkflow.isPending}
+                  onClick={() => void handleToggleClosureVerify()}
+                  className="h-7 rounded-sm border border-line-strong bg-surface-panel px-3 font-mono text-[10px] font-medium text-forest hover:bg-surface-hover disabled:opacity-50"
+                >
+                  {incident.closure_verified_at
+                    ? "Clear human verification"
+                    : "Verify closure (human sign-off)"}
+                </button>
+              </div>
+              {workflowMsg && (
+                <p className="font-mono text-[10px] text-sev-ok">{workflowMsg}</p>
+              )}
+            </form>
+          )}
+        </div>
+      )}
 
       {/* Officer AI / Category Label Correction */}
       {isOfficer && (

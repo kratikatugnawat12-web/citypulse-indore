@@ -131,6 +131,18 @@ class Incident(Base):
     ai_model_status: Mapped[str] = mapped_column(String(32), nullable=False, default="not_trained")
     ai_severity_cues: Mapped[dict | None] = mapped_column(JSONB, nullable=True)
     ai_boxes: Mapped[list | None] = mapped_column(JSONB, nullable=True)
+    department: Mapped[str | None] = mapped_column(String(64), nullable=True, index=True)
+    work_order_ref: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    sla_due_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True, index=True
+    )
+    inspection_notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+    closure_verified_by_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"), nullable=True
+    )
+    closure_verified_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
     resolved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=utcnow, nullable=False, index=True

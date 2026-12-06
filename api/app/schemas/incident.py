@@ -83,6 +83,12 @@ class IncidentSummaryOut(BaseModel):
     thumbnail_url: str | None
     photo_count: int
     priority: PriorityScoreOut | None = None
+    department: str | None = None
+    work_order_ref: str | None = None
+    sla_due_at: datetime | None = None
+    inspection_notes: str | None = None
+    closure_verified_at: datetime | None = None
+    is_overdue: bool = False
     resolved_at: datetime | None
     created_at: datetime
     updated_at: datetime

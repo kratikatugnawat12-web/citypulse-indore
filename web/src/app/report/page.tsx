@@ -27,6 +27,10 @@ import {
 import { ApiError } from "@/lib/api";
 import { compressImageForUpload } from "@/lib/image-compress";
 import {
+  useCheckDraftDuplicates,
+  type DraftDuplicateCheckResponse,
+} from "@/lib/intelligence";
+import {
   useCreateIncident,
   useInspectPhoto,
   type CreateIncidentResponse,
@@ -46,10 +50,12 @@ export default function ReportPage() {
   const inspectPhoto = useInspectPhoto();
   const analyzeDraft = useAnalyzeDraft();
   const createIncident = useCreateIncident();
+  const checkDraftDuplicates = useCheckDraftDuplicates();
 
   const [photos, setPhotos] = useState<AttachedPhoto[]>([]);
   const [category, setCategory] = useState<CategoryCode>("WTR");
   const [mlPreview, setMlPreview] = useState<AnalyzeDraftResponse | null>(null);
+  const [dupWarning, setDupWarning] = useState<DraftDuplicateCheckResponse | null>(null);
   const [lat, setLat] = useState<number>(city.centerLat);
   const [lon, setLon] = useState<number>(city.centerLon);
   const [locationSource, setLocationSource] = useState<LocationSource>("pin");
@@ -147,6 +153,20 @@ export default function ReportPage() {
       }
     } catch {
       // Non-blocking preview
+    }
+    if (withinBbox) {
+      try {
+        const dup = await checkDraftDuplicates.mutateAsync({
+          category,
+          lat,
+          lon,
+          description: description.trim() || undefined,
+          address_hint: addressHint.trim() || undefined,
+        });
+        setDupWarning(dup.has_possible_duplicates ? dup : null);
+      } catch {
+        // Non-blocking duplicate warning
+      }
     }
   }
 
@@ -630,6 +650,36 @@ export default function ReportPage() {
                 </div>
               )}
             </section>
+
+            {dupWarning && dupWarning.matches.length > 0 && (
+              <div
+                data-testid="report-duplicate-warning"
+                className="rounded-sm border border-gold/65 bg-gold-muted/70 p-4 text-xs"
+              >
+                <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-forest">
+                  Possible Nearby Duplicate Complaint(s) Detected
+                </div>
+                <p className="mt-1 text-ink-secondary">{dupWarning.note}</p>
+                <ul className="mt-2.5 space-y-1.5">
+                  {dupWarning.matches.map((m) => (
+                    <li
+                      key={m.id}
+                      className="flex flex-wrap items-center justify-between gap-2 rounded-sm border border-line-subtle bg-surface-raised px-3 py-2"
+                    >
+                      <span className="font-mono text-[11px] font-semibold text-forest">
+                        {m.short_code} ({m.category}) · {m.area}
+                      </span>
+                      <span className="font-mono text-[10px] text-signal">
+                        {m.distance_m} m away · {(m.overall_score * 100).toFixed(0)}% match ·{" "}
+                        <Link href={`/?incident=${m.id}`} className="underline">
+                          Inspect
+                        </Link>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             <div className="flex flex-wrap items-center justify-end gap-3">
               {errorMsg && (
